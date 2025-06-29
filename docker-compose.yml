@@ -1,0 +1,34 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  olx-parser:
+    build: .
+    container_name: olx-parser
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    restart: unless-stopped
+    # Можно добавить cron для периодического запуска
+    # command: sh -c "while true; do python olx_parser.py; sleep 3600; done"
+
+---
+# .env (пример файла окружения)
+# Google Sheets Configuration
+GOOGLE_CREDENTIALS_FILE=config/service-account-key.json
+GOOGLE_SPREADSHEET_ID=your-spreadsheet-id-here
+
+# OLX Configuration  
+OLX_API_TOKEN=your-future-api-token-here
+USE_API=false
+
+# Parser Settings
+MIN_DELAY=2
+MAX_DELAY=5
+MAX_REQUESTS_PER_MINUTE=10
+
+# Keywords (через запятую)
+KEYWORDS=iPhone,Samsung Galaxy,MacBook,PlayStation,автомобиль
